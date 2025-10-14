@@ -1,0 +1,20 @@
+/* Layout + sizing */
+.players-grid{ display:flex; flex-direction:column; align-items:center; gap:40px; padding:40px; }
+.player-card{ width:1280px; max-width:95vw; margin:0 auto; }
+.player-box{
+  width:1280px;
+  height:720px;         /* 16:9 */
+  background:#000;
+  border-radius:10px;
+  overflow:hidden;
+  position:relative;
+}
+/* Make any iframe or video-js fill the box */
+.player-box iframe,
+.player-box video,
+.player-box .video-js,
+.player-box video-js{
+  width:100% !important;
+  height:100% !important;
+  display:block;
+}

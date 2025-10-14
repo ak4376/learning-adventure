@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Brightcove players testing page</title>
+  <style>
+    body {
+      background: #111;
+      color: #eee;
+      font-family: sans-serif;
+      text-align: center;
+      margin: 20px;
+    }
+    h1 { margin-bottom: 40px; }
+    .player {
+      margin: 80px auto;
+      width: 960px;
+      height: 540px;
+      background: #000;
+      position: relative;
+    }
+    video-js, .video-js {
+      width: 100% !important;
+      height: 100% !important;
+    }
+  </style>
+</head>
+<body>
+  <h1>Brightcove players testing page</h1>
+
+  <div class="player" data-name="Player 1 (Default)" data-player="https://players.brightcove.net/3871979173001/9Z22cfyTX0_default/index.min.js"
+       data-video='<video-js data-account="3871979173001" data-player="9Z22cfyTX0" data-embed="default" controls data-video-id="6359671201112"></video-js>'>
+    <h3>Default Player without any modules</h3>
+    <button class="load-btn" data-target="1">Load player</button>
+  </div>
+
+  <div class="player" data-name="Player 2 (Campaign)" data-player="https://players.brightcove.net/3871979173001/zJnZfviQt_default/index.min.js"
+       data-video='<video-js data-account="3871979173001" data-player="zJnZfviQt" data-embed="default" controls data-video-id="6359671201112" data-bc-trackingid="UA" data-bc-custom-guid="NA"></video-js>'>
+    <h3>Player with the Campaign (Data) only</h3>
+    <button class="load-btn" data-target="2">Load player</button>
+  </div>
+
+  <div class="player" data-name="Player 3 (Interactivity)" data-player="https://players.brightcove.net/3871979173001/Sr5jltriM7_default/index.min.js"
+       data-video='<video-js data-account="3871979173001" data-player="Sr5jltriM7" data-embed="default" controls data-video-id="6376429555112"></video-js>'>
+    <h3>Player with the Interactivity module only</h3>
+    <button class="load-btn" data-target="3">Load player</button>
+  </div>
+
+  <div class="player" data-name="Player 4 (Campaign + Interactivity)" data-player="https://players.brightcove.net/3871979173001/i4wxuqUSK_default/index.min.js"
+       data-video='<video-js data-account="3871979173001" data-player="i4wxuqUSK" data-embed="default" controls data-video-id="6376429555112" data-bc-trackingid="UA" data-bc-custom-guid="NA"></video-js>'>
+    <h3>Player with the Campaign (Data) and Interactivity modules</h3>
+    <button class="load-btn" data-target="4">Load player</button>
+  </div>
+
+  <script>
+    document.querySelectorAll('.load-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const card = btn.closest('.player');
+        const scriptSrc = card.dataset.player;
+        const videoMarkup = card.dataset.video;
+        const name = card.dataset.name;
+
+        console.log(`🟡 [${name}] Initializing...`);
+        card.innerHTML = `<h3>${name}</h3>` + videoMarkup;
+
+        const script = document.createElement('script');
+        script.src = scriptSrc;
+        script.onload = () => console.log(`✅ [${name}] Script loaded`);
+        script.onerror = () => console.log(`❌ [${name}] Failed to load`);
+        document.body.appendChild(script);
+      });
+    });
+  </script>
+</body>
+</html>
